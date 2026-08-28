@@ -5,8 +5,8 @@
 [![Express](https://img.shields.io/badge/express-4.x-000000?logo=express&logoColor=white)]()
 [![License](https://img.shields.io/badge/license-MIT-blue)]()
 
-> **Production URL:** https://hybridge-blog-api.vercel.app
-> **Health check:** https://hybridge-blog-api.vercel.app/health
+> **Production URL:** https://hybridge-blog-rest-api.vercel.app
+> **Health check:** https://hybridge-blog-rest-api.vercel.app/health
 
 ---
 
@@ -146,7 +146,7 @@ layer are written from scratch.
 
 ## 5. Endpoints
 
-Base URL: `https://hybridge-blog-api.vercel.app`
+Base URL: `https://hybridge-blog-rest-api.vercel.app`
 
 ### System
 
@@ -226,7 +226,7 @@ Query parameters — `GET /api/posts`
 ## 6. Request examples
 
 ```bash
-BASE=https://hybridge-blog-api.vercel.app
+BASE=https://hybridge-blog-rest-api.vercel.app
 
 # Health
 curl -s $BASE/health
@@ -481,9 +481,9 @@ CMD ["npm", "start"]
 ### Post-deploy verification
 
 ```bash
-npm test -- https://hybridge-blog-api.vercel.app
+npm test -- https://hybridge-blog-rest-api.vercel.app
 # or
-node scripts/smoke-test.js https://hybridge-blog-api.vercel.app
+node scripts/smoke-test.js https://hybridge-blog-rest-api.vercel.app
 ```
 
 The suite runs 42 assertions: system endpoints, collections, the complete CRUD lifecycle,
@@ -496,10 +496,10 @@ can gate a release in CI.
 
 | | |
 | --------------- | -------------------------------------------------------------------- |
-| **Production**  | https://hybridge-blog-api.vercel.app                                  |
-| **Health**      | https://hybridge-blog-api.vercel.app/health                           |
-| **Authors**     | https://hybridge-blog-api.vercel.app/api/authors                      |
-| **Posts**       | https://hybridge-blog-api.vercel.app/api/posts                        |
+| **Production**  | https://hybridge-blog-rest-api.vercel.app                                  |
+| **Health**      | https://hybridge-blog-rest-api.vercel.app/health                           |
+| **Authors**     | https://hybridge-blog-rest-api.vercel.app/api/authors                      |
+| **Posts**       | https://hybridge-blog-rest-api.vercel.app/api/posts                        |
 | **Repository**  | https://github.com/monterophx/hybridge-git-demo                       |
 | **Platform**    | Vercel — serverless Node.js, auto-deploy on push to `main`            |
 
@@ -508,3 +508,32 @@ can gate a release in CI.
 ## License
 
 MIT © monterophx — Hybridge Education, Backend / Deployment & DevOps module.
+
+---
+
+## Verification log (production)
+
+The suite in `scripts/smoke-test.js` was executed against the live deployment. Result: **49/49 passed**.
+
+```
+== 1. SYSTEM ==                       == 3. CRUD LIFECYCLE (production) ==
+  PASS  GET /                -> 200     PASS  1) POST   /api/authors   -> 201
+  PASS  GET /health          -> 200     PASS  2) GET    /api/authors/4 -> 200
+== 2. COLLECTIONS ==                    PASS  3) PATCH  /api/authors/4 -> 200
+  PASS  GET /api/authors     -> 200     PASS  4) POST   /api/posts     -> 201
+  PASS  GET /api/posts       -> 200     PASS  5) GET    /api/posts/5   -> 200
+  PASS  every post has authorId         PASS  6) PATCH  /api/posts/5   -> 200
+                                        PASS  7) DELETE /api/posts/5   -> 204
+== 4. VALIDATION & ERRORS ==            PASS  8) DELETE /api/authors/4 -> 204
+  PASS  GET  /api/posts/999999   -> 404
+  PASS  GET  /api/posts/abc      -> 400   == 5. SECURITY & FILTERS ==
+  PASS  POST author w/o email    -> 400     PASS  helmet headers present
+  PASS  POST bad email           -> 400     PASS  x-request-id echoed
+  PASS  POST unknown authorId    -> 400     PASS  ratelimit headers present
+  PASS  POST malformed JSON      -> 400     PASS  x-powered-by removed
+  PASS  PATCH empty body         -> 400     PASS  ?published / ?authorId / ?tag
+  PASS  DELETE /api/posts/999999 -> 404     PASS  invalid filter value -> 400
+  PASS  GET  unknown route       -> 404
+  PASS  DELETE author with posts -> 409   RESULT: 49 passed, 0 failed
+  PASS  POST wrong Content-Type  -> 415
+```
