@@ -1,0 +1,37 @@
+{
+  "name": "hybridge-blog-api",
+  "version": "1.0.0",
+  "description": "Production-ready REST API for Hybridge Blog — modular Node.js + Express architecture with full CRUD for authors and posts.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node scripts/smoke-test.js",
+    "test:local": "node scripts/smoke-test.js http://127.0.0.1:3000"
+  },
+  "keywords": [
+    "api",
+    "rest",
+    "express",
+    "nodejs",
+    "hybridge",
+    "blog",
+    "devops"
+  ],
+  "author": "monterophx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monterophx/hybridge-git-demo.git"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0"
+  }
+}

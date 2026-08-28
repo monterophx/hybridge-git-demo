@@ -1,0 +1,26 @@
+# Render Blueprint — deploys this API as a long-lived Node web service.
+# Usage: Render Dashboard → New → Blueprint → point it at this repository.
+services:
+  - type: web
+    name: hybridge-blog-api
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_FORMAT
+        value: combined
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: RATE_LIMIT_MAX
+        value: "300"
